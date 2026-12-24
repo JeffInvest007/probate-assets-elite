@@ -215,6 +215,29 @@ h1,h2,h3{font-family:var(--font-serif);color:var(--navy-900);line-height:1.18;fo
 .skip-link{position:absolute;left:-9999px;background:#fff;color:var(--navy-900);padding:12px 18px;z-index:100;font-weight:700}
 .skip-link:focus{left:0}
 .crumbs{font-size:14px;color:var(--ink-soft);margin-bottom:10px}.crumbs a{text-decoration:none}
+.offer-form{background:var(--sand-50);border-bottom:1px solid rgba(193,154,91,.22);padding:56px 0;scroll-margin-top:84px}
+.offer-form .wrap{max-width:820px}
+.offer-form h2{font-size:clamp(25px,3.2vw,34px);margin-bottom:8px}
+.offer-form .form-intro{color:var(--ink-soft);margin-bottom:24px}
+.form-card{background:#fff;border-radius:var(--radius);border:1px solid rgba(14,42,71,.09);box-shadow:var(--shadow-soft);padding:36px}
+.form-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.form-field{display:flex;flex-direction:column;gap:7px}
+.form-field.full{grid-column:1 / -1}
+.form-field label{font-weight:700;font-size:14px;color:var(--navy-900);letter-spacing:.02em}
+.form-field input,.form-field select,.form-field textarea{font-family:var(--font-sans);font-size:16px;color:var(--ink);border:1.5px solid rgba(14,42,71,.16);border-radius:12px;padding:13px 15px;background:var(--sand-50);transition:border-color .15s, box-shadow .15s;width:100%}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{outline:none;border-color:var(--gold-500);box-shadow:0 0 0 4px rgba(193,154,91,.18);background:#fff}
+.form-field textarea{min-height:110px;resize:vertical}
+.form-card .btn{margin-top:22px;width:100%;border:0;cursor:pointer;font-family:var(--font-sans);font-size:17px}
+.form-card .btn:disabled{opacity:.65;cursor:default}
+.form-note,.req-note{font-size:13.5px;color:var(--ink-soft);margin-top:14px}
+.req{color:var(--gold-600);font-weight:700}
+.form-error{display:none;background:rgba(193,80,80,.08);border:1px solid rgba(193,80,80,.25);border-radius:12px;padding:12px 16px;color:#8F3B3B;font-size:14.5px;margin-top:16px}
+.form-error a{color:#8F3B3B;font-weight:700}
+.thanks-card{display:none;background:#fff;border:1px solid rgba(193,154,91,.35);border-radius:var(--radius);box-shadow:var(--shadow-soft);padding:44px 32px;text-align:center}
+.thanks-card.show{display:block}
+.thanks-card h3{font-size:25px;margin-bottom:12px}
+.thanks-card p{color:var(--ink-soft);max-width:520px;margin:0 auto 18px}
+@media (max-width:760px){.form-grid{grid-template-columns:1fr}.form-card{padding:26px 20px}.offer-form{padding:40px 0}}
 </style>
 </head>
 <body>
@@ -249,7 +272,40 @@ h1,h2,h3{font-family:var(--font-serif);color:var(--navy-900);line-height:1.18;fo
 <p class="lead">Inherited a house in South Miami? We make a fair cash offer in writing and can often start before the probate case is finished. No commissions, no repairs, no cleanout.</p>
 <div class="hero-ctas">
 <a class="btn btn-gold" href="tel:+17869207419">Call or text (786) 920-7419</a>
-<a class="btn btn-outline-navy" href="/#/contact">Get a cash offer</a>
+<a class="btn btn-outline-navy" href="#offer">Get a cash offer</a>
+</div>
+</div>
+</section>
+
+<section class="offer-form" id="offer">
+<div class="wrap">
+<h2>Get a cash offer on your South Miami house</h2>
+<p class="form-intro">Start with your name and number. A real person will call you back within one business day.</p>
+<form class="form-card" id="cityForm" novalidate>
+<div class="form-grid">
+<div class="form-field"><label for="c-name">Full name <span class="req" aria-hidden="true">*</span></label><input id="c-name" name="name" type="text" autocomplete="name" required></div>
+<div class="form-field"><label for="c-phone">Phone <span class="req" aria-hidden="true">*</span></label><input id="c-phone" name="phone" type="tel" autocomplete="tel" required></div>
+<div class="form-field full"><label for="c-address">Property address and city <span class="req" aria-hidden="true">*</span></label><input id="c-address" name="address" type="text" required></div>
+<div class="form-field"><label for="c-role">Who are you to the estate? (optional)</label><select id="c-role" name="role">
+<option value="">Please choose</option>
+<option value="Heir or family member">Heir or family member</option>
+<option value="Executor or personal representative">Executor or personal representative</option>
+<option value="Attorney">Attorney</option>
+<option value="Other">Other</option>
+</select></div>
+<div class="form-field"><label for="c-email">Email (optional)</label><input id="c-email" name="email" type="email" autocomplete="email"></div>
+<div class="form-field full"><label for="c-msg">Anything you would like us to know (optional)</label><textarea id="c-msg" name="message" placeholder="The house, the family situation, the timing. Whatever feels helpful."></textarea></div>
+</div>
+<button class="btn btn-gold" type="submit">Get My Cash Offer</button>
+<p class="form-error" id="cityFormError" role="alert">Something did not go through on our end. Please try again in a moment, or call us right now at <a href="tel:+17869207419">(786) 920-7419</a>.</p>
+<p class="form-note">No obligation. Nothing on this site is legal advice.</p>
+<input type="hidden" name="page" value="South Miami page">
+<input type="checkbox" name="botcheck" class="hp-field" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+</form>
+<div class="thanks-card" id="cityThanks" role="status" aria-live="polite">
+<h3>Thank you. We got it.</h3>
+<p>A real person from our team will call you back within one business day. There is no pressure and no rush. If you would rather talk sooner, we are one call away.</p>
+<a class="btn btn-gold" href="tel:+17869207419">(786) 920-7419</a>
 </div>
 </div>
 </section>
@@ -325,7 +381,7 @@ h1,h2,h3{font-family:var(--font-serif);color:var(--navy-900);line-height:1.18;fo
 <p>No obligation and no pressure. A real person will talk through what the property is and what your family actually needs.</p>
 <div class="btn-row">
 <a class="btn btn-gold" href="tel:+17869207419">Call or text (786) 920-7419</a>
-<a class="btn btn-outline-light" href="/#/contact">Request my offer</a>
+<a class="btn btn-outline-light" href="#offer">Request my offer</a>
 </div>
 </div>
 </section>
@@ -384,6 +440,31 @@ else if(h.indexOf('sms:')===0){send('sms_click',{page:'south-miami'});}
 else if(h.indexOf('mailto:')===0){send('email_click',{page:'south-miami'});}
 },true);
 })();
+</script>
+<script src="/partial-lead.js?v=1"></script>
+<script>
+(function(){
+var form=document.getElementById('cityForm');if(!form)return;
+form.addEventListener('submit',function(e){
+e.preventDefault();
+if(!form.reportValidity())return;
+var btn=form.querySelector('button[type="submit"]'),old=btn.textContent,err=document.getElementById('cityFormError');
+btn.disabled=true;btn.textContent='Sending...';err.style.display='none';
+var fd=new FormData(form);
+fd.append('access_key','acc9b271-7b61-4b74-b93f-f99c9680f30c');
+fd.append('subject','New lead from probateassetselite.com (South Miami page): '+((fd.get('address')||'').toString().trim()||'inherited home'));
+fd.append('from_name','Probate Assets Elite Website');
+fetch('https://api.web3forms.com/submit',{method:'POST',body:fd})
+.then(function(r){return r.json();})
+.then(function(d){
+if(!(d&&d.success))throw new Error('send failed');
+if(typeof gtag==='function')gtag('event','form_submission',{form_id:'cityForm',page:'south-miami',page_location:location.href});
+form.style.display='none';var c=document.getElementById('cityThanks');c.classList.add('show');c.scrollIntoView({block:'center',behavior:'smooth'});
+})
+.catch(function(){btn.disabled=false;btn.textContent=old;err.style.display='block';});
+});
+})();
+PartialLead({"form":"#cityForm","name":"#c-name","phone":"#c-phone","key":"acc9b271-7b61-4b74-b93f-f99c9680f30c","site":"probateassetselite.com","brand":"Probate Assets Elite LLC","btnClass":"btn btn-gold","noteClass":"form-note","label":"South Miami page"});
 </script>
 </body>
 </html>
