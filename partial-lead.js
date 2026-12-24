@@ -70,12 +70,13 @@
       function send(){
         try{
           var bc=form.querySelector('[name="botcheck"]'); if(bc && (bc.checked || (bc.type!=="checkbox" && bc.value))) return;
-          var n=nm.value.trim(), p=ph.value.trim(), sk="pl_sent_"+digits(p);
-          if(store(sk)) return; store(sk,"1");
+          var n=nm.value.trim(), p=ph.value.trim(), sk="pl_sent_"+digits(p)+"_"+(cfg.label||"form");
+          /* one alert per number, per form, every 12 hours: stops double clicks but still catches people who come back */
+          if(Date.now()-(+store(sk)||0)<432e5) return; store(sk,String(Date.now()));
           var kEl=form.querySelector('input[name="access_key"]'), key=cfg.key||(kEl&&kEl.value); if(!key) return;
           var l=lang(), fd=new FormData();
           fd.append("access_key",key);
-          fd.append("subject","PARTIAL LEAD"+(TAG[l]||"")+" (name + phone only)  "+p+"  |  "+n+"  |  "+cfg.site);
+          fd.append("subject","PARTIAL LEAD"+(TAG[l]||"")+" (name + phone only)  "+p+"  |  "+n+"  |  "+cfg.site+(cfg.label?"  |  "+cfg.label:""));
           fd.append("from_name",cfg.site+" website");
           fd.append("Name",n); fd.append("Phone",p);
           fd.append("Status","Gave name and phone on step 1, nothing else yet. If a full lead email with this phone does not follow in a few minutes, they dropped out. Call them.");
